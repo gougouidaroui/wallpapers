@@ -1,53 +1,27 @@
-'use client'
-import './awesome/css/all.min.css';
-import ImageGallery from './imagegallery';
-import { useEffect, useState } from 'react';
-import { signOut } from 'firebase/auth';
-import { auth } from '../lib/firebaseconfig';
+"use client";
+
+import React, { useState } from "react";
+import Header from "@/components/Header";
+import WallpaperGallery from "@/components/WallpaperGallery";
+import Footer from "@/components/Footer";
 
 export default function Home() {
-        const [user, setUser] = useState(auth.currentUser);
+  const [searchQuery, setSearchQuery] = useState("");
 
-    useEffect(() => {
-        const unsubscribe = auth.onAuthStateChanged((currentUser) => {
-            setUser(currentUser);
-        });
-        return () => unsubscribe();
-    }, []);
-
-    const handleLogout = async () => {
-        await signOut(auth);
-    };
-    return (
-        <>
-            <header>
-                <ul>
-                    <li><a href=""><h2>Wallpapers Project</h2></a></li>
-                    {user ? (
-                        <>
-                            <li className='email'>{user.email || 'Anonymous'}</li>
-                            <li ><button className="login" onClick={handleLogout}>Logout</button></li>
-                        </>
-                    ) : (
-                            <li className='login'><a href="/wallpapers/login">Login</a></li>
-                        )}
-                    <li className='icons'><a href="https://github.com/gougouidaroui"><span className="fa-brands fa-github"></span></a></li>
-                    <li className='icons'><a href="https://www.instagram.com/gougouidaroui/"><span className="fa-brands fa-instagram"></span></a></li>
-                </ul>
-            </header>
-            <main>
-                <section id="images">
-                    <ImageGallery>
-                    </ImageGallery>
-                </section>
-            </main>
-            <footer>
-                <ul>
-                    <li><a href="https://github.com/gougouidaroui"><span className="fa-brands fa-github"></span></a></li>
-                    <li><a href="https://www.instagram.com/gougouidaroui/"><span className="fa-brands fa-instagram"></span></a></li>
-                </ul>
-                <p><small>&copy; 2024 Gougoui Daroui. All rights reserverd.</small></p>
-            </footer>
-       </>
-    );
+  return (
+    <div className="flex min-h-dvh flex-col bg-canvas text-foreground">
+      <Header
+        showSearch
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+      />
+      <main id="main-content" className="flex-1">
+        <WallpaperGallery
+          searchQuery={searchQuery}
+          onResetSearch={() => setSearchQuery("")}
+        />
+      </main>
+      <Footer />
+    </div>
+  );
 }
